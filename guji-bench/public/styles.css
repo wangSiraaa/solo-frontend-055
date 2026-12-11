@@ -1,0 +1,62 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  background: #efe9dc; color: #2f2a24;
+}
+header {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 10px 18px; background: #3a332b; color: #efe9dc;
+}
+header h1 { font-size: 18px; margin: 0; letter-spacing: 2px; }
+header .sub { font-size: 12px; opacity: .75; }
+main { padding: 16px 18px; }
+.loading { color: #7a6f5c; }
+
+/* 首屏：古籍清单 */
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.vol {
+  width: 100%; text-align: left; cursor: pointer; font: inherit;
+  background: #f7f2e6; border: 1px solid #cfc4ac; border-radius: 6px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+}
+.vol:hover { background: #fdf9ee; border-color: #a29477; }
+.vol .t { font-size: 15px; font-weight: 600; }
+.vol .m { font-size: 12px; color: #7a6f5c; }
+
+/* 比对台 */
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.bar button, .signoff button {
+  font: inherit; cursor: pointer; background: #f7f2e6; color: #2f2a24;
+  border: 1px solid #b3a687; border-radius: 5px; padding: 5px 12px;
+}
+.bar button:hover, .signoff button:hover { background: #fdf9ee; }
+.bar .pg { min-width: 130px; text-align: center; font-size: 14px; }
+.bar .zoom { margin-left: auto; font-size: 13px; color: #7a6f5c; }
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.panes figure { margin: 0; }
+.panes figcaption { font-size: 13px; color: #7a6f5c; padding: 4px 2px; }
+.panes canvas {
+  width: 100%; height: 560px; display: block;
+  background: #2b2b2b; border: 1px solid #b3a687; border-radius: 4px;
+}
+
+/* 签收台 */
+.signoff {
+  margin-top: 14px; background: #f7f2e6; border: 1px solid #cfc4ac;
+  border-radius: 6px; padding: 12px 16px;
+}
+.signoff h2 { font-size: 15px; margin: 0 0 10px; }
+.signoff .row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 14px; }
+.signoff .row > span { width: 96px; color: #7a6f5c; }
+.signoff select, .signoff input { font: inherit; padding: 4px 8px; border: 1px solid #b3a687; border-radius: 4px; background: #fff; }
+.signoff .place { background: #7a1f1f; color: #f7f2e6; border-color: #7a1f1f; margin-top: 8px; }
+.signoff .place:hover { background: #8f2828; }
+.signoff .msg { min-height: 20px; font-size: 14px; margin: 8px 0 0; }
+.signoff .msg.ok { color: #2e6b34; }
+.signoff .msg.err { color: #a12626; }
+.signoff pre {
+  background: #efe9dc; border: 1px solid #cfc4ac; border-radius: 4px;
+  padding: 8px 10px; font-size: 12px; max-height: 180px; overflow: auto; display: none;
+}
+.signoff pre.show { display: block; }
